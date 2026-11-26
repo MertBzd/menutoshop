@@ -1,0 +1,172 @@
+/* stylelint-disable */
+
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  z-index: 12;
+
+  &.hidden {
+    display: none;
+  }
+
+  .preview-panel-body {
+    align-items: center;
+  }
+}
+
+.notch {
+  .dynamic-island {
+    transform-origin: center;
+  }
+
+  .update-text {
+    opacity: 0;
+  }
+
+  .check-icon {
+    opacity: 0;
+  }
+}
+
+.forPreview,
+.preview-panel {
+  transform: scale(.74) perspective(1px) translateY(-40px);
+  @media screen and (min-width: 48rem) {
+    transform: scale(.65) perspective(1px) translateY(-210px);
+  }
+  .preview-panel-body {
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    .preview-phone-mockup {
+      height: 100%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+
+    .preview-device-outer {
+      display: flex;
+      width: var(--device-width);
+      height: var(--device-height);
+      border-radius: var(--device-radius);
+      background: var(--device-outer-color);
+      box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.5) inset,
+        0px 0px 1px 1px rgba(0, 0, 0, 0.2) inset;
+      transition: transform 0.1s ease;
+
+      .preview-device-inner {
+        box-sizing: border-box;
+        border: 1px solid #000;
+        margin: var(--deviceOuterMargin);
+        display: flex;
+        min-width: calc(100% - calc(var(--deviceOuterMargin) * 2));
+        border-radius: 64px;
+        background: #0d0e0e;
+        box-shadow: 0px 0px 2px 2px rgba(255, 255, 255, 0.24),
+          0px 0px 6px 0px rgba(255, 255, 255, 0.5),
+          0px 0px 2px 1px rgba(255, 255, 255, 0.25) inset;
+        cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAKxSURBVHgBxVc7i1pBFJ7rvmTjGkksFoTEwkfsFguN2CwIItiksbDLT0hhq4W1Qn6CjTY2NoIIgo0YBWXL9VGYQtjCBOOaxF1315zvOldujK9dvdkPDs4d5843c+6Zc74R2CMwmUzU9GMk05GpefeI7AomCMJo07mEdQM42RnZO066Ch2yC1rABduGmEjf0885mbpard6WSqWbQqFw22q17pvN5h3G6PV6ldPpPLDb7QfBYPDYZrPtU3efrLhqAcISQrjyA5kRhNFo9Dqbzd6wDeD3+48ikciJw+E4ZFMPZGgB/bXEnPTjYDB4GY/HB0T6kz0B4XBYEwqFTrRa7Q96TMyTC4tIu93uSSAQ+F4ul8dsC7hcroN0Ov3KYDBcz5PPE2Onb30+X29bUjl5LpfT086/EnFC6lfJSBG5Rrh3V6QA5orFYtixkQerCEFG/IkC6ZgitMcUQKVS0VPAPVDzM867ipNitzpEL1MIfG4pJ8xcfdZoNMabHpmnAHPjaLJpImIqKQ2mUqlfTGEgAbHpt1Zjx6forNVqd0xhIOvxpnFGTB9/Z5G8DO12W9qcDsRilen1eg9MYVAc3fOmWsWeCSAWa6jVat1jCgOVjDfFcyzmT5PJtM8UBsonb16BuIOWx+M5ZAoDNXtGzOVKx+12HzGFAaEArlnKJFyicKOIM4WAubk6EVWJRIyHEZQDUwh87r4kh0Ri7u4idk0DXrAdA2qES6Gi1PePEBgOh2+8Xu+3/yYEODIajWYAuYIX2JaQpA/XXRn5f38Rc02UgEbK5/Ovt3E73IudLtJbIteil55F3s4tAGrhnEwHoZBMJn/X6/UxKplUVCwWy77ZbN5DAkIu4IRisBLhl2Vzr73CyBYgisE1Qztkl2x6jVl5j9qIWLYAlNBTbvJLG1zZecyl7Q/SBULOnr052gAAAABJRU5ErkJggg==') 15 15, auto !important;
+
+        &:active {
+          cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAKjSURBVHgBxZdPaxpBGMZnTWMsJWJUSkAEWxCqIOToQSV40pP9CEXw3qM38eaxd0H8CHrSiyLqwWNA0ICHCiLkoEYMpVbT2vdZZ2Vj/JesQx54cVx35zczzr7vMxJ7gRaLhYE+HBQmCgO/PKW4Q0iSND20L2nfDRx2RfGFQ3epS3FDA7hhWsAE9dLHNYWhWCzqS6XSWb1e1/d6vZN+v3+Ce4xG4z+32/3o8Xjm0Wj0t9frndPlMUVl1wCkLUAs5VcKB4DJZPK80Wjo2QEi8CyRSDyEQqEZW65AjgYw3gvm0G+j0egiHo+fp9PpD+wVisViv1Kp1IPZbL6nr9l1uLQJ2ul0LJFI5KLdbp8yDXK5XPN8Pn/vdDqH6/B1MGb6yefzWbRC1XDaF0Oa+U8CZ5XrOhUUO9eB5T0WFEJf6BN9880qS1KBv9NG+hgOhy1MgAqFwpA23ISaP/C+6zgUszVh9zJB4n0rOWG11Ff0upwe+sq8RugbryZbJiKmU9JgJpN5zwSrXC4DjP/agBlf4mKz2TzahtqmWq12xpuOFbjVar1jgoVUy5smgOUqM5lMdEywlPwOpnDYNgEs11CbzfaXCRYqGW/K77GcP+12u3Awyidv3gHcRcvv9/9hgoWavQJzu9INBoMzJlgwCmCtUibpFoUbRZwJEvrm7kR2JQoYX6ZwDkyQeN9jxQ7JYL7cFcwazoEdWeiTW6GKcu2ZERgMBp8DgQCMwFEy2V4jwJWzWq0jsisjeuCRaZRifbjvyql/ewLmnigLj1StVodalh3PYqab/JbM2vTQm9jbtQHALVxTmGAUULNRPlHJlKKCVIushwSEXMCB8mYlYGNb33uPMKoByGZwz61dilu2PMbsPEcdBFYNACX0kof60Ial7L7k0PYfCrpJd4w7io4AAAAASUVORK5CYII=') 15 15, auto !important;
+        }
+
+
+        .preview-device--safe-area-top {
+          height: var(--status-bar-height);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .statusBarText {
+            font-weight: 500;
+            font-size: var(--status-bar-font-size);
+          }
+        }
+
+        .preview-device--safe-area-bottom {
+          height: 21px;
+          position: absolute;
+          bottom: 0;
+
+          &:has(+ .device-loader) {
+            z-index: 1000;
+          }
+        }
+
+        .preview-device-content {
+          position: relative;
+          margin: var(--device-inner-stroke);
+          padding: 0 0 var(--safeAreaBottom, 0);
+          background-color: white;
+          padding-bottom: 0;
+          display: flex;
+          min-width: calc(100% - calc(var(--device-inner-stroke) * 2));
+          border-radius: calc(var(--device-radius) - var(--deviceOuterMargin) - var(--device-inner-stroke));
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+        }
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        overflow: hidden;
+        margin: 0;
+        outline: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .device-loader {
+        position: absolute;
+        width: 100%;
+        border-radius: 0;
+        height: calc(100% - var(--status-bar-height));
+        bottom: 0;
+        background: #fff;
+        z-index: 999;
+        left: 0;
+      }
+    }
+  }
+
+  &.maximum-scale {
+    .preview-panel-body {
+      overflow-y: scroll;
+      padding-top: 16px;
+      align-items: unset;
+    }
+
+    .preview-device-outer {
+      transform-origin: top;
+      margin-bottom: calc(var(--device-height) * -0.25 + 16px)
+    }
+  }
+
+  .actualSize {
+    display: block;
+    overflow-y: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+
+    .preview-panel-body {
+      overflow-y: scroll;
+      padding: 16px 24px;
+    }
+
+    .preview-device-outer {
+      transform: scale(1) !important;
+    }
+  }
+}

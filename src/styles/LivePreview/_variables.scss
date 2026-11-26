@@ -1,0 +1,16 @@
+/* stylelint-disable */
+:root {
+  --deviceOuterMargin: 6px;
+  --safeAreaTop: 54px;
+  --safeAreaBottom: 21px;
+  --device-outer-color: rgba(67, 74, 96, 1);
+
+  .mobilePhone {
+    --device-width: 461px;
+    --device-height: 965px;
+    --device-radius: 72px;
+    --status-bar-height: 54px;
+    --status-bar-font-size: 17px;
+    --device-inner-stroke: 12px;
+  }
+}
